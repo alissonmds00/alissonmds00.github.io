@@ -1,6 +1,10 @@
+@import "./tokens.css";
 @import "./global.css";
-@import "./nav.css";
-@import "./introducao.css";
-@import "./experiencia.css";
-@import "./formacao.css";
-@import "./footer.css"
+@import "./componentes/topo.css";
+@import "./componentes/abertura.css";
+@import "./componentes/sobre.css";
+@import "./componentes/projeto-backend.css";
+@import "./componentes/projeto-frontend.css";
+@import "./componentes/experiencia.css";
+@import "./componentes/formacao.css";
+@import "./componentes/contato.css";

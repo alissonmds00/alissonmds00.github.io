@@ -1,0 +1,108 @@
+.habilidades {
+  position: relative;
+  padding: var(--respiro) var(--margem) calc(var(--respiro) / 2);
+  background: var(--parede);
+}
+
+.habilidades h2 {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.habilidades dl {
+  display: grid;
+  gap: clamp(2rem, 3.5vw, 3rem);
+}
+
+.habilidade {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+}
+
+.habilidade dt {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.habilidade dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.habilidade dd span {
+  transition: color 0.25s;
+}
+
+@media (hover: hover) {
+  .habilidade dd span:hover {
+    color: var(--vermelho);
+  }
+}
+
+.formacao {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 4rem clamp(2rem, 8vw, 8rem);
+  padding: calc(var(--respiro) / 2) var(--margem) var(--respiro);
+  background: var(--parede);
+}
+
+.formacao h2 {
+  margin-bottom: 2rem;
+  font-size: var(--titulo-3);
+}
+
+.formacao h2.menor {
+  margin: 3.5rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+.formacao h3 {
+  font-size: 1.375rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+#lista-formacao,
+#lista-cursos {
+  display: grid;
+  gap: 2rem;
+}
+
+.suave {
+  color: var(--texto-suave);
+}
+
+.cursos-ano {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.cursos-ano dt {
+  grid-row: 1 / span 6;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vermelho);
+}
+
+.cursos-ano dd {
+  grid-column: 2;
+}
+
+@media (max-width: 800px) {
+  .habilidade,
+  .formacao {
+    grid-template-columns: 1fr;
+  }
+}

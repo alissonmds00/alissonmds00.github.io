@@ -1,0 +1,165 @@
+/* A abertura fica presa enquanto a seção seguinte sobe por cima dela. */
+
+.abertura {
+  --px: 0;
+  --py: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  max-height: 72rem;
+  overflow: hidden;
+  color: var(--branco);
+  background: var(--vermelho);
+}
+
+.abertura-palco {
+  position: relative;
+  height: 100%;
+  padding: calc(var(--topo-altura) + 1rem) var(--margem) clamp(2rem, 6vh, 4rem);
+}
+
+.abertura-nome {
+  position: relative;
+  font-size: min(var(--titulo-1), 27vh);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+  transform: translate3d(calc(var(--px) * 18px), calc(var(--py) * 10px), 0);
+  transition: transform 0.6s var(--curva);
+}
+
+.linha {
+  display: block;
+  padding: 0.06em 0 0.02em;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0.05em;
+}
+
+.linha > span {
+  display: inline-block;
+}
+
+.abertura-retrato {
+  position: absolute;
+  right: calc(min(68vw, 110svh) * -0.12);
+  bottom: 0;
+  width: min(68vw, 110svh);
+  transform: translate3d(calc(var(--px) * -26px), calc(var(--py) * -8px), 0);
+  transition: transform 0.6s var(--curva);
+}
+
+.abertura-retrato img {
+  width: 100%;
+  margin-bottom: -1px;
+}
+
+.abertura-texto {
+  position: absolute;
+  left: var(--margem);
+  bottom: clamp(2rem, 7vh, 4.5rem);
+  display: grid;
+  gap: 1.75rem;
+  max-width: 27rem;
+}
+
+.abertura-texto p {
+  font-size: var(--corpo-grande);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .linha > span {
+    animation: subir 0.95s var(--curva) backwards;
+  }
+
+  .linha:nth-child(2) > span {
+    animation-delay: 0.08s;
+  }
+
+  .abertura-retrato img {
+    animation: chegar 1.1s var(--curva) backwards;
+  }
+
+  .abertura-texto {
+    animation: chegar 0.9s 0.25s var(--curva) backwards;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .abertura-palco {
+      animation: recuar linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes chegar {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+
+@keyframes recuar {
+  to {
+    transform: translateY(-8%) scale(0.94);
+  }
+}
+
+@media (max-width: 800px) {
+  .abertura-palco {
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--topo-altura) + 0.25rem) 0 0;
+  }
+
+  .abertura-nome {
+    margin: 0 var(--margem);
+    font-size: min(19.4vw, 17svh);
+  }
+
+  /* O retrato ocupa a altura que sobra; o texto continua no preto da camiseta. */
+  .abertura-retrato {
+    position: relative;
+    right: auto;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .abertura-retrato img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    translate: -50%;
+  }
+
+  .abertura-texto {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    gap: 1rem;
+    max-width: none;
+    padding: 0.75rem var(--margem) 2rem;
+    background: #10141b;
+  }
+}
+
+@media (max-width: 800px) and (orientation: landscape), (max-height: 34rem) {
+  .abertura {
+    position: relative;
+  }
+}

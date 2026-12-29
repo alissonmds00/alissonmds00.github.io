@@ -1,0 +1,146 @@
+/* Cartões que se empilham: cada projeto para no topo e o próximo cobre o anterior. */
+
+.backend {
+  position: relative;
+  padding: var(--respiro) 0;
+  color: var(--branco);
+  background: var(--preto);
+}
+
+.backend .titulo-secao p {
+  color: var(--prata);
+}
+
+.backend .titulo-secao a {
+  color: var(--branco);
+}
+
+.servicos {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 var(--margem);
+}
+
+.servico-cartao {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  min-height: min(34rem, 74svh);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  color: var(--cor);
+  background: var(--fundo);
+  border-radius: calc(var(--raio) * 1.5);
+}
+
+.servico {
+  --fundo: var(--vermelho);
+  --cor: var(--branco);
+  --cor-suave: #ffe3e3;
+  --painel: var(--vermelho-fundo);
+}
+
+.servico:nth-child(3n + 2) {
+  --fundo: var(--parede);
+  --cor: var(--texto);
+  --cor-suave: var(--texto-suave);
+  --painel: #d2d9e3;
+}
+
+.servico:nth-child(3n) {
+  --fundo: var(--grafite);
+  --cor: var(--branco);
+  --cor-suave: var(--prata);
+  --painel: var(--preto);
+}
+
+.servico-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.servico h3 {
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+}
+
+.servico-meta {
+  margin-top: 1rem;
+  color: var(--cor-suave);
+}
+
+.servico-meta span::before,
+.tela-meta span::before,
+.elo-empresa span::before {
+  content: ". ";
+}
+
+.servico-descricao {
+  max-width: 34rem;
+  margin: 1.5rem 0;
+  font-size: var(--corpo-grande);
+  line-height: 1.5;
+}
+
+.servico .links {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.servico-rotas {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--painel);
+  border-radius: var(--raio);
+}
+
+.servico-rotas h4 {
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.servico-rotas ul {
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+  gap: 0.9rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: clamp(0.875rem, 1.15vw, 1rem);
+}
+
+.servico-rotas li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.rota-metodo {
+  font-weight: 700;
+}
+
+@media (min-width: 801px) and (min-height: 700px) {
+  .servico {
+    position: sticky;
+    top: calc(var(--topo-altura) + 1rem);
+  }
+
+  .servico + .servico {
+    margin-top: 12vh;
+  }
+}
+
+@media (max-width: 800px) {
+  .servico-cartao {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .servico-rotas li {
+    grid-template-columns: 3.75rem 1fr;
+    font-size: 0.8125rem;
+  }
+}

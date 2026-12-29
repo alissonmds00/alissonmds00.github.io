@@ -1,0 +1,46 @@
+.sobre {
+  position: relative;
+  padding: var(--respiro) var(--margem);
+  background: var(--parede);
+}
+
+.sobre-grade {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem) 1.5rem;
+}
+
+.sobre h2 {
+  grid-column: 1 / -1;
+  max-width: 19ch;
+}
+
+.sobre figure {
+  grid-column: 1 / span 5;
+}
+
+.sobre figure img {
+  width: 100%;
+  border-radius: var(--raio);
+}
+
+.sobre figcaption {
+  margin-top: 1rem;
+  color: var(--texto-suave);
+}
+
+.sobre-texto {
+  grid-column: 7 / span 6;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  font-size: var(--corpo-grande);
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .sobre figure,
+  .sobre-texto {
+    grid-column: 1 / -1;
+  }
+}

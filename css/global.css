@@ -1,67 +1,231 @@
-/* Padronização de fontes */
-
-.normal {
-  font-family: "Fira Sans", sans-serif;
-  font-size: 1.125rem;
-  line-height: 60px;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.default {
-  font-size: 1.5rem;
-  font-family: "Fira Sans", sans-serif;
-  line-height: 2rem;
-}
-
-.texto {
-  font-size: 1.25rem;
-  font-family: "Fira Sans", sans-serif;
-}
-
-/* */
-
-ul,
-a,
-h1,
-h2,
-h3,
-h4 {
-  margin: 0px;
-  padding: 0px;
-  text-decoration: none;
-  list-style: none;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--topo-altura);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgb(193 18 31 / 0.2);
 }
 
 body {
-  padding-top: 10px;
-  margin: 0 auto;
-  font-family: "Fira Sans";
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--parede);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--titulo-2);
+}
+
+h3 {
+  font-size: var(--titulo-3);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
 }
 
 img {
+  display: block;
   max-width: 100%;
+  height: auto;
 }
 
-.grid {
-  max-width: 1200px;
-  padding: 40px 20px;
-  margin: 0 auto;
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 20;
+  padding: 0.75rem 1.25rem;
+  color: var(--branco);
+  background: var(--preto);
+  transform: translateY(-200%);
+}
+
+.pular:focus {
+  transform: none;
+}
+
+.sem-js {
+  padding: 2rem var(--margem);
+}
+
+/* Botão e link: o preenchimento sobe de baixo no hover */
+
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  overflow: hidden;
+  isolation: isolate;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--texto);
+  background: var(--branco);
+  border: 0;
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: color 0.3s var(--curva);
+}
+
+.botao[hidden] {
+  display: none;
+}
+
+.botao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--preto);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--curva);
+}
+
+.botao:active {
+  transform: scale(0.98);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + 0.75em) / 100% 2px;
+  transition: background-size 0.45s var(--curva);
+}
+
+@media (hover: hover) {
+  .botao:hover {
+    color: var(--branco);
+  }
+
+  .botao:hover::before {
+    transform: none;
+  }
+
+  .link:hover {
+    background-size: 0 2px;
+    background-position-x: 100%;
+  }
+}
+
+.acoes,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-weight: 600;
+}
+
+.titulo-secao {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 100px;
+  gap: 1.5rem;
+  padding: 0 var(--margem);
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
 }
 
-.subtitulo {
-  font-size: 8rem;
-  word-break: break-all;
-  line-height: 1;
-  text-transform: uppercase;
-  max-width: 4ch;
+.titulo-secao h2 {
+  max-width: 14ch;
 }
 
-@media (max-width: 800px) {
-  .subtitulo {
-    font-size: 3rem;
-    text-transform: capitalize;
-    max-width: initial !important;
+.titulo-secao p {
+  font-size: var(--corpo-grande);
+}
+
+/* Entrada dos blocos. Sem JavaScript, tudo já aparece. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-revela] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s var(--curva),
+      transform 0.8s var(--curva);
+  }
+
+  .js [data-revela].visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .js [data-revela] {
+    opacity: 1;
+    transform: none;
   }
 }

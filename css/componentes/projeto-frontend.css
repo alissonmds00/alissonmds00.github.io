@@ -1,0 +1,96 @@
+.frontend {
+  position: relative;
+  padding: var(--respiro) 0;
+  background: var(--parede);
+}
+
+.telas {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 3vw, 3rem);
+  padding: 0 var(--margem);
+}
+
+/* Alterna largo e estreito: 7+5, depois 5+7 */
+
+.tela {
+  grid-column: span 5;
+  min-width: 0;
+}
+
+.tela:nth-child(4n + 1),
+.tela:nth-child(4n) {
+  grid-column: span 7;
+}
+
+.moldura {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--preto);
+  border-radius: var(--raio);
+  container-type: size;
+}
+
+.moldura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.9s var(--curva);
+}
+
+.moldura-longa img {
+  height: auto;
+  transition: transform 5s cubic-bezier(0.45, 0, 0.3, 1);
+}
+
+.tela-texto {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+.tela-meta {
+  color: var(--texto-suave);
+}
+
+@media (hover: hover) {
+  .tela article:hover .moldura img {
+    transform: scale(1.04);
+  }
+
+  .tela article:hover .moldura-longa img {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+
+@media (max-width: 800px) {
+  .tela,
+  .tela:nth-child(4n + 1),
+  .tela:nth-child(4n) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* No toque não há hover: a captura longa desliza conforme a rolagem. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .moldura-longa {
+      view-timeline: --moldura block;
+    }
+
+    .moldura-longa img {
+      animation: percorrer linear both;
+      animation-timeline: --moldura;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes percorrer {
+  to {
+    transform: translateY(calc(-60% + 100cqh));
+  }
+}

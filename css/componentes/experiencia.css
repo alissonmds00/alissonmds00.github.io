@@ -1,0 +1,116 @@
+/* A corrente prata do retrato vira a linha do tempo e desce com a rolagem. */
+
+.experiencia {
+  --trilho: clamp(2rem, 6vw, 6rem);
+  position: relative;
+  padding: var(--respiro) var(--margem);
+  color: var(--branco);
+  background: var(--preto);
+}
+
+.experiencia h2 {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.corrente-trilho {
+  position: relative;
+  padding-left: calc(24px + var(--trilho));
+}
+
+.corrente {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--respiro) * -1);
+  left: 0;
+  width: 24px;
+  background: url("../../img/corrente.svg") repeat-y top / 24px 44px;
+}
+
+.elos {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+}
+
+.elo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+
+.elo h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.12;
+}
+
+.elo-empresa {
+  margin-top: 1rem;
+  font-size: var(--corpo-grande);
+  font-weight: 600;
+}
+
+.elo-periodo {
+  color: var(--prata);
+}
+
+.elo-corpo > ul {
+  display: grid;
+  gap: 1rem;
+  font-size: var(--corpo-grande);
+  line-height: 1.5;
+  color: #dfe4ea;
+}
+
+.elo-destaque {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.elo-destaque strong {
+  font-size: clamp(4.5rem, 11vw, 10rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--vermelho-claro);
+}
+
+.elo-destaque span {
+  max-width: 28rem;
+  font-size: var(--corpo-grande);
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .corrente-trilho {
+      view-timeline: --trilho block;
+    }
+
+    .corrente {
+      animation: descer linear both;
+      animation-timeline: --trilho;
+      animation-range: entry 40% exit 0%;
+    }
+  }
+}
+
+@keyframes descer {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .experiencia {
+    --trilho: 1.25rem;
+  }
+
+  .elo {
+    grid-template-columns: 1fr;
+  }
+}
