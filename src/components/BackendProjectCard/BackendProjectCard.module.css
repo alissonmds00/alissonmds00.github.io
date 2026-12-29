@@ -1,0 +1,71 @@
+/* As variáveis --card-* vêm de quem usa o cartão (BackendProjects.module.css). */
+
+.card {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  min-height: min(34rem, 74svh);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  color: var(--card-color);
+  background: var(--card-background);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.name {
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+}
+
+.meta {
+  margin-top: 1rem;
+  color: var(--card-color-muted);
+}
+
+.description {
+  max-width: 34rem;
+  margin: 1.5rem 0;
+  font-size: var(--font-size-lead);
+  line-height: 1.5;
+}
+
+.links {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--card-panel);
+  border-radius: var(--radius);
+}
+
+.panelTitle {
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.routes {
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+  gap: 0.9rem;
+  font-family: "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  font-size: clamp(0.875rem, 1.15vw, 1rem);
+}
+
+@media (max-width: 800px) {
+  .card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}
