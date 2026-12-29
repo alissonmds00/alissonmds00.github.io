@@ -1,0 +1,14 @@
+.section {
+  position: relative;
+  padding: var(--section-spacing) var(--page-margin) calc(var(--section-spacing) / 2);
+  background: var(--color-wall);
+}
+
+.title {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.list {
+  display: grid;
+  gap: clamp(2rem, 3.5vw, 3rem);
+}

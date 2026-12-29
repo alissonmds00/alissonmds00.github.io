@@ -1,0 +1,29 @@
+:root {
+  /* Vermelho da marca, preto da camiseta, parede e prata do retrato */
+  --color-red: #c1121f;
+  --color-red-dark: #8f0b16;
+  --color-red-light: #ff6b6f; /* texto vermelho sobre preto */
+  --color-red-pale: #ffe3e3; /* texto suave sobre vermelho */
+  --color-black: #0f1014;
+  --color-shirt: #10141b; /* preto da camiseta na borda do retrato */
+  --color-graphite: #1c1e24;
+  --color-wall: #e4e9f0;
+  --color-wall-dark: #d2d9e3;
+  --color-white: #ffffff;
+  --color-silver: #b4bcc8;
+  --color-silver-light: #dfe4ea; /* texto corrido sobre preto */
+  --color-text: #15171c;
+  --color-text-muted: #4b525e;
+
+  --font-size-h1: clamp(4rem, 12.4vw, 20rem);
+  --font-size-h2: clamp(2.25rem, 5vw, 4.75rem);
+  --font-size-h3: clamp(1.75rem, 3.2vw, 3rem);
+  --font-size-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+
+  --page-margin: clamp(1.25rem, 5vw, 5rem);
+  --section-spacing: clamp(5rem, 11vw, 10rem);
+  --radius: 0.75rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-height: 4.5rem;
+}

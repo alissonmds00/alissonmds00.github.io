@@ -1,0 +1,14 @@
+.heading {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 var(--page-margin);
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.heading h2 {
+  max-width: 14ch;
+}
+
+.heading p {
+  font-size: var(--font-size-lead);
+}

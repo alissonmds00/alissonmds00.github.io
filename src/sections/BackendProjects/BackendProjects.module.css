@@ -1,0 +1,56 @@
+/* Cartões que se empilham: cada projeto para no topo e o próximo cobre o anterior. */
+
+.section {
+  position: relative;
+  padding: var(--section-spacing) 0;
+  color: var(--color-white);
+  background: var(--color-black);
+}
+
+.intro {
+  color: var(--color-silver);
+}
+
+.intro a {
+  color: var(--color-white);
+}
+
+.list {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 var(--page-margin);
+}
+
+/* As cores do cartão se alternam: vermelho, parede e grafite. */
+.item {
+  --card-background: var(--color-red);
+  --card-color: var(--color-white);
+  --card-color-muted: var(--color-red-pale);
+  --card-panel: var(--color-red-dark);
+}
+
+.item:nth-child(3n + 2) {
+  --card-background: var(--color-wall);
+  --card-color: var(--color-text);
+  --card-color-muted: var(--color-text-muted);
+  --card-panel: var(--color-wall-dark);
+}
+
+.item:nth-child(3n) {
+  --card-background: var(--color-graphite);
+  --card-color: var(--color-white);
+  --card-color-muted: var(--color-silver);
+  --card-panel: var(--color-black);
+}
+
+@media (min-width: 801px) and (min-height: 700px) {
+  .item {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+  }
+
+  /* Com o foco do teclado na lista, a pilha se desfaz para nenhum cartão cobrir o link focado. */
+  .list:has(:focus-visible) .item {
+    position: static;
+  }
+}
