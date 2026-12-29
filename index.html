@@ -20,6 +20,18 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/src/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Só com JavaScript os blocos começam escondidos (Reveal.module.css). -->
+    <script>
+      document.documentElement.classList.add('js')
+      // Se o script da página não carregar, tudo volta a aparecer.
+      addEventListener(
+        'error',
+        ({ target }) => {
+          if (target instanceof HTMLScriptElement) document.documentElement.classList.remove('js')
+        },
+        true,
+      )
+    </script>
   </head>
   <body>
     <div id="root"></div>
