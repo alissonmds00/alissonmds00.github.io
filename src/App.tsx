@@ -3,6 +3,7 @@ import { Header } from './components/Header/Header'
 import { SkipLink } from './components/SkipLink/SkipLink'
 import { About } from './sections/About/About'
 import { BackendProjects } from './sections/BackendProjects/BackendProjects'
+import { FrontendProjects } from './sections/FrontendProjects/FrontendProjects'
 import { Hero } from './sections/Hero/Hero'
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
           <About />
         </div>
         <BackendProjects />
+        <FrontendProjects />
       </main>
       <Footer />
     </>
