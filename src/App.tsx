@@ -1,6 +1,7 @@
 import { Footer } from './components/Footer/Footer'
 import { Header } from './components/Header/Header'
 import { SkipLink } from './components/SkipLink/SkipLink'
+import { About } from './sections/About/About'
 import { Hero } from './sections/Hero/Hero'
 
 export function App() {
@@ -15,6 +16,7 @@ export function App() {
         */}
         <div id="inicio">
           <Hero />
+          <About />
         </div>
       </main>
       <Footer />
