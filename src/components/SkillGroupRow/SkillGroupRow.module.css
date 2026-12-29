@@ -1,0 +1,38 @@
+.row {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
+  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.skills span {
+  transition: color 0.25s;
+}
+
+@media (hover: hover) {
+  .skills span:hover {
+    color: var(--color-red);
+  }
+}
+
+@media (max-width: 800px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

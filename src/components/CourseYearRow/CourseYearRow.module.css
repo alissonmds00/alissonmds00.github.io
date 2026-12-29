@@ -1,0 +1,16 @@
+.row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.year {
+  grid-row: 1 / span 6;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-red);
+}
+
+.course {
+  grid-column: 2;
+}

@@ -3,9 +3,11 @@ import { Header } from './components/Header/Header'
 import { SkipLink } from './components/SkipLink/SkipLink'
 import { About } from './sections/About/About'
 import { BackendProjects } from './sections/BackendProjects/BackendProjects'
+import { Education } from './sections/Education/Education'
 import { Experience } from './sections/Experience/Experience'
 import { FrontendProjects } from './sections/FrontendProjects/FrontendProjects'
 import { Hero } from './sections/Hero/Hero'
+import { Skills } from './sections/Skills/Skills'
 
 export function App() {
   return (
@@ -24,6 +26,8 @@ export function App() {
         <BackendProjects />
         <FrontendProjects />
         <Experience />
+        <Skills />
+        <Education />
       </main>
       <Footer />
     </>
