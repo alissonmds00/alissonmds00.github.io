@@ -1,0 +1,30 @@
+.contact {
+  position: relative;
+  padding: var(--section-spacing) var(--page-margin);
+  color: var(--color-white);
+  background: var(--color-red);
+}
+
+.title {
+  font-size: clamp(2.75rem, 9.5vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.email {
+  margin: clamp(2.5rem, 5vw, 4rem) 0 2rem;
+  font-size: clamp(1.25rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.email a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.status {
+  min-height: 1.6em;
+}
