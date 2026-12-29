@@ -6,6 +6,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Cascadia Code";
+  src: url("../fontes/cascadia-code.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
 :root {
   /* Vermelho da marca, preto da camiseta, parede e prata do retrato */
   --vermelho: #c1121f;

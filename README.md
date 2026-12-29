@@ -34,6 +34,7 @@ A área define a seção em que o projeto aparece. A ordem da lista é a ordem n
 | `js/movimento.js` | Efeitos de entrada, menu e profundidade da abertura |
 | `css/tokens.css` | Cores, tamanhos de texto e espaçamentos |
 | `css/componentes/` | O estilo de cada componente |
+| `fontes/` | Fontes do site e a licença delas |
 
 ## Rodar localmente
 
@@ -47,4 +48,4 @@ Depois, abra <http://localhost:8000>.
 
 ## Créditos
 
-Fonte [Archivo](https://github.com/Omnibus-Type/Archivo), licença SIL Open Font (`fontes/OFL.txt`).
+Fontes [Archivo](https://github.com/Omnibus-Type/Archivo) e [Cascadia Code](https://github.com/microsoft/cascadia-code), esta usada nas rotas das APIs. As duas têm licença SIL Open Font (`fontes/OFL.txt`).

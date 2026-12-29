@@ -107,7 +107,7 @@
   flex: 1;
   align-content: space-between;
   gap: 0.9rem;
-  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
   font-size: clamp(0.875rem, 1.15vw, 1rem);
 }
 
@@ -128,8 +128,9 @@
     top: calc(var(--topo-altura) + 1rem);
   }
 
-  .servico + .servico {
-    margin-top: 12vh;
+  /* Com o foco do teclado na lista, a pilha se desfaz para nenhum cartão cobrir o link focado. */
+  .servicos:has(:focus-visible) .servico {
+    position: static;
   }
 }
 

@@ -2,9 +2,13 @@ import { html } from "../html.js";
 import { Links } from "./links.js";
 import { Tecnologias } from "./tecnologias.js";
 
+/** Permite quebrar a linha antes de cada barra, e não no meio de uma palavra. */
+const Caminho = (caminho) =>
+  caminho.split(/(?!^)(?=\/)/).map((parte, i) => html`${i > 0 && html`<wbr />`}${parte}`);
+
 const Rota = (rota) => {
   const [metodo, caminho] = rota.split(" ");
-  return html`<li><span class="rota-metodo">${metodo}</span> <span>${caminho}</span></li>`;
+  return html`<li><span class="rota-metodo">${metodo}</span> <span>${Caminho(caminho)}</span></li>`;
 };
 
 export const ProjetoBackend = ({ nome, ano, contexto, descricao, tecnologias, rotas = [], links }) => html`

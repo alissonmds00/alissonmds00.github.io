@@ -13,6 +13,11 @@
   background: var(--vermelho);
 }
 
+/* Com o foco do teclado aqui dentro, a abertura volta ao fluxo e nada a cobre. */
+.abertura:has(:focus-visible) {
+  position: relative;
+}
+
 .abertura-palco {
   position: relative;
   height: 100%;
