@@ -1,0 +1,35 @@
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+
+.role {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.12;
+}
+
+.company {
+  margin-top: 1rem;
+  font-size: var(--font-size-lead);
+  font-weight: 600;
+}
+
+.period {
+  color: var(--color-silver);
+}
+
+.achievements {
+  display: grid;
+  gap: 1rem;
+  font-size: var(--font-size-lead);
+  line-height: 1.5;
+  color: var(--color-silver-light);
+}
+
+@media (max-width: 800px) {
+  .item {
+    grid-template-columns: 1fr;
+  }
+}

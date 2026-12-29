@@ -1,0 +1,61 @@
+/* A corrente prata do retrato vira a linha do tempo e desce com a rolagem. */
+
+.section {
+  --chain-gap: clamp(2rem, 6vw, 6rem);
+  position: relative;
+  padding: var(--section-spacing) var(--page-margin);
+  color: var(--color-white);
+  background: var(--color-black);
+}
+
+.title {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.timeline {
+  position: relative;
+  padding-left: calc(24px + var(--chain-gap));
+}
+
+.chain {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--section-spacing) * -1);
+  left: 0;
+  width: 24px;
+  background: url("../../assets/images/chain.svg") repeat-y top / 24px 44px;
+}
+
+.list {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline {
+      view-timeline: --timeline block;
+    }
+
+    .chain {
+      animation: descend linear both;
+      animation-timeline: --timeline;
+      animation-range: entry 40% exit 0%;
+    }
+  }
+}
+
+@keyframes descend {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .section {
+    --chain-gap: 1.25rem;
+  }
+}

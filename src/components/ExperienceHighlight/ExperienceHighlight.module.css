@@ -1,0 +1,20 @@
+.highlight {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.highlight strong {
+  font-size: clamp(4.5rem, 11vw, 10rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--color-red-light);
+}
+
+.highlight span {
+  max-width: 28rem;
+  font-size: var(--font-size-lead);
+  line-height: 1.45;
+}
