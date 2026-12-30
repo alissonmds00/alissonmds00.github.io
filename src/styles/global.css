@@ -42,6 +42,12 @@ h3 {
   font-size: var(--font-size-h3);
 }
 
+/* A hifenização evita buracos entre as palavras do texto justificado. */
+p {
+  text-align: justify;
+  hyphens: auto;
+}
+
 ul,
 ol {
   list-style: none;
