@@ -18,6 +18,7 @@
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
+  hyphens: manual;
 }
 
 .email a {
