@@ -164,15 +164,15 @@ export const projects: Project[] = [
   },
   {
     area: 'frontend',
-    name: 'Rocketflix',
+    name: 'Rocketflix V2',
     year: '2022',
     description: 'Sorteia um filme para quem não sabe o que assistir, com dados da API do TMDB.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'API REST'],
     image: {
       file: 'rocketflix.webp',
       width: 1200,
-      height: 678,
-      alt: 'Tela do Rocketflix com a pergunta Não sabe o que assistir? e o botão Encontrar filme',
+      height: 750,
+      alt: 'Tela do Rocketflix V2 com a pergunta Não sabe o que assistir? e o botão Encontrar filme',
     },
     links: [
       { label: 'Abrir site', url: 'https://alissonmds00-rocketflix.vercel.app/' },
