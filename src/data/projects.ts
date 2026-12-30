@@ -115,6 +115,21 @@ export const projects: Project[] = [
   },
   {
     area: 'frontend',
+    name: 'Software Architecture Builder',
+    year: '2026',
+    description:
+      'Ferramenta didática de decisões arquiteturais: compara alternativas e trade-offs em cada etapa, alerta sobre inconsistências e gera ADRs em Markdown.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    image: {
+      file: 'software-architecture-builder.webp',
+      width: 1200,
+      height: 2084,
+      alt: 'Página inicial do Software Architecture Builder, com a jornada de decisões e o contexto do projeto',
+    },
+    links: [{ label: 'Abrir site', url: 'https://software-architecture-builder.vercel.app/' }],
+  },
+  {
+    area: 'frontend',
     name: 'Bikcraft',
     year: '2023',
     description:
