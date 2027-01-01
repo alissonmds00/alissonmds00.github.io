@@ -210,6 +210,6 @@ export const projects: Project[] = [
       height: 3695,
       alt: 'Página de arquiteturas do CodeLab, com o diagrama do MVC e a estrutura de diretórios',
     },
-    links: [{ label: 'Abrir site', url: 'https://codelab-rosy.vercel.app/' }],
+    links: [{ label: 'Abrir site', url: 'https://codelab-swart.vercel.app/' }],
   },
 ]
