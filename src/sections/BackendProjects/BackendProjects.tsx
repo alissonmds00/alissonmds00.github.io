@@ -10,7 +10,8 @@ export function BackendProjects() {
     <section className={styles.section} id="projetos">
       <SectionHeading title="Projetos fullstack e backend">
         <p className={styles.intro}>
-          APIs, regras de negócio e banco de dados. <a href="#projetos-frontend">Ir para os projetos frontend</a>
+          APIs, regras de negócio e banco de dados. Veja também os{' '}
+          <a href="#projetos-frontend">projetos frontend</a> e os de <a href="#projetos-ia">IA aplicada aos estudos</a>.
         </p>
       </SectionHeading>
       <ol className={styles.list}>

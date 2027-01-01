@@ -1,0 +1,94 @@
+/*
+ * A linha do tempo usada no toque por ScreenshotFrame.module.css fica aqui, fora da lista:
+ * dentro dela, view() mediria a rolagem horizontal do carrossel, e não a da página.
+ */
+.carousel {
+  view-timeline: --screenshot block;
+}
+
+/* position: relative mantém dentro da lista os textos ocultos e serve de base ao useCarousel. */
+.list {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding: 0.5rem var(--page-margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--page-margin);
+  scroll-snap-type: x mandatory;
+}
+
+/* Com JavaScript, os botões e o contador ocupam o lugar da barra de rolagem. */
+:global(.js) .list {
+  scrollbar-width: none;
+}
+
+/* A largura deixa o próximo projeto aparecer na borda. */
+.item {
+  flex: 0 0 min(62%, 60rem);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 var(--page-margin);
+  margin-top: 2rem;
+}
+
+:global(html:not(.js)) .controls {
+  display: none;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: inherit;
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.button:not([aria-disabled="true"]):active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .button:not([aria-disabled="true"]):hover {
+    color: var(--color-white);
+    background: var(--color-black);
+    border-color: var(--color-black);
+  }
+}
+
+.position {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 800px) {
+  .item {
+    flex-basis: 88%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .list {
+    scroll-behavior: smooth;
+  }
+}

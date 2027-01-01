@@ -32,9 +32,20 @@ export interface BackendProject extends BaseProject {
   routes?: ApiRoute[]
 }
 
-export interface FrontendProject extends BaseProject {
-  area: 'frontend'
+interface ProjectWithPreview extends BaseProject {
   image?: ProjectImage
 }
 
-export type Project = BackendProject | FrontendProject
+export interface FrontendProject extends ProjectWithPreview {
+  area: 'frontend'
+}
+
+/** Projetos de IA aplicada aos estudos. */
+export interface AiStudyProject extends ProjectWithPreview {
+  area: 'ai-study'
+}
+
+/** Projetos exibidos com a captura da tela, em carrossel. */
+export type PreviewProject = FrontendProject | AiStudyProject
+
+export type Project = BackendProject | PreviewProject

@@ -1,5 +1,4 @@
-import { FrontendProjectCard } from '../../components/FrontendProjectCard/FrontendProjectCard'
-import { Reveal } from '../../components/Reveal/Reveal'
+import { ProjectCarousel } from '../../components/ProjectCarousel/ProjectCarousel'
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading'
 import { projects } from '../../data/projects'
 import styles from './FrontendProjects.module.css'
@@ -12,13 +11,7 @@ export function FrontendProjects() {
       <SectionHeading title="Projetos frontend">
         <p>Interfaces feitas a partir de protótipos, desafios e cursos.</p>
       </SectionHeading>
-      <ul className={styles.list}>
-        {frontendProjects.map((project) => (
-          <Reveal key={project.name} as="li" className={styles.item}>
-            <FrontendProjectCard project={project} />
-          </Reveal>
-        ))}
-      </ul>
+      <ProjectCarousel label="Projetos frontend" projects={frontendProjects} />
     </section>
   )
 }

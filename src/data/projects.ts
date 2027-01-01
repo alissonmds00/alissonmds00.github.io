@@ -6,7 +6,7 @@ import type { Project } from '../types/project'
  * Para incluir um projeto, adicione um objeto à lista. Nada mais precisa mudar.
  * A ordem da lista é a ordem de exibição dentro de cada área.
  *
- *   area          'backend' (fullstack e backend) ou 'frontend'
+ *   area          'backend' (fullstack e backend), 'frontend' ou 'ai-study' (IA aplicada aos estudos)
  *   name          título do projeto
  *   year          texto curto, como '2026'
  *   context       opcional: 'Em desenvolvimento', 'Projeto em equipe, UFBA'…
@@ -17,7 +17,7 @@ import type { Project } from '../types/project'
  * Só para backend (opcional):
  *   routes        lista de 'MÉTODO /caminho', até 6 itens
  *
- * Só para frontend (opcional):
+ * Só para frontend e ai-study (opcional):
  *   image         { file, width, height, alt }; o arquivo fica em src/assets/projects
  *                 Capturas da página inteira deslizam dentro da moldura.
  */
@@ -115,21 +115,6 @@ export const projects: Project[] = [
   },
   {
     area: 'frontend',
-    name: 'Software Architecture Builder',
-    year: '2026',
-    description:
-      'Ferramenta didática de decisões arquiteturais: compara alternativas e trade-offs em cada etapa, alerta sobre inconsistências e gera ADRs em Markdown.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    image: {
-      file: 'software-architecture-builder.webp',
-      width: 1200,
-      height: 2084,
-      alt: 'Página inicial do Software Architecture Builder, com a jornada de decisões e o contexto do projeto',
-    },
-    links: [{ label: 'Abrir site', url: 'https://software-architecture-builder.vercel.app/' }],
-  },
-  {
-    area: 'frontend',
     name: 'Bikcraft',
     year: '2023',
     description:
@@ -196,5 +181,35 @@ export const projects: Project[] = [
       { label: 'Abrir site', url: 'https://alissonmds00-codificador.vercel.app/' },
       { label: 'Ver código', url: 'https://github.com/alissonmds00/coder-decoder' },
     ],
+  },
+  {
+    area: 'ai-study',
+    name: 'Software Architecture Builder',
+    year: '2026',
+    description:
+      'Ferramenta didática de decisões arquiteturais: compara alternativas e trade-offs em cada etapa, alerta sobre inconsistências e gera ADRs em Markdown.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    image: {
+      file: 'software-architecture-builder.webp',
+      width: 1200,
+      height: 2084,
+      alt: 'Página inicial do Software Architecture Builder, com a jornada de decisões e o contexto do projeto',
+    },
+    links: [{ label: 'Abrir site', url: 'https://software-architecture-builder.vercel.app/' }],
+  },
+  {
+    area: 'ai-study',
+    name: 'CodeLab',
+    year: '2026',
+    description:
+      'Guia interativo de arquitetura de software: compara 14 arquiteturas, mostra onde cada arquivo deve ficar e propõe trechos de código para revisar.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    image: {
+      file: 'codelab.webp',
+      width: 1200,
+      height: 3695,
+      alt: 'Página de arquiteturas do CodeLab, com o diagrama do MVC e a estrutura de diretórios',
+    },
+    links: [{ label: 'Abrir site', url: 'https://codelab-rosy.vercel.app/' }],
   },
 ]
