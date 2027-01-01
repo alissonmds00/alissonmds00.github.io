@@ -1,32 +1,6 @@
 .section {
+  --card-color-muted: var(--color-text-muted);
   position: relative;
   padding: var(--section-spacing) 0;
   background: var(--color-wall);
-}
-
-.list {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 3vw, 3rem);
-  padding: 0 var(--page-margin);
-}
-
-/* Alterna largo e estreito: 7+5, depois 5+7 */
-
-.item {
-  grid-column: span 5;
-  min-width: 0;
-}
-
-.item:nth-child(4n + 1),
-.item:nth-child(4n) {
-  grid-column: span 7;
-}
-
-@media (max-width: 800px) {
-  .item,
-  .item:nth-child(4n + 1),
-  .item:nth-child(4n) {
-    grid-column: 1 / -1;
-  }
 }

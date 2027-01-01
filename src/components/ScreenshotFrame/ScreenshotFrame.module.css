@@ -32,17 +32,16 @@
   }
 }
 
-/* No toque não há hover: a captura longa desliza conforme a rolagem. */
+/*
+ * No toque não há hover: a captura longa desliza conforme a rolagem da página.
+ * A linha do tempo --screenshot vem de ProjectCarousel.module.css.
+ */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .long {
-      view-timeline: --screenshot block;
-    }
-
     .long img {
       animation: pan linear both;
       animation-timeline: --screenshot;
-      animation-range: contain 0% contain 100%;
+      animation-range: cover 25% cover 55%;
     }
   }
 }

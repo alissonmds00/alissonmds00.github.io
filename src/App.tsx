@@ -2,6 +2,7 @@ import { Footer } from './components/Footer/Footer'
 import { Header } from './components/Header/Header'
 import { SkipLink } from './components/SkipLink/SkipLink'
 import { About } from './sections/About/About'
+import { AiStudyProjects } from './sections/AiStudyProjects/AiStudyProjects'
 import { BackendProjects } from './sections/BackendProjects/BackendProjects'
 import { Contact } from './sections/Contact/Contact'
 import { Education } from './sections/Education/Education'
@@ -26,6 +27,7 @@ export function App() {
         </div>
         <BackendProjects />
         <FrontendProjects />
+        <AiStudyProjects />
         <Experience />
         <Skills />
         <Education />

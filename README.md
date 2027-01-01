@@ -10,7 +10,7 @@ O protótipo está no [Figma](https://www.figma.com/design/NWP4X9UVnCzxLhDQdyNyG
 
    ```ts
    {
-     area: 'backend', // ou 'frontend'
+     area: 'backend', // 'frontend' ou 'ai-study'
      name: 'Nome do projeto',
      year: '2027',
      context: 'Em desenvolvimento', // opcional
@@ -21,7 +21,7 @@ O protótipo está no [Figma](https://www.figma.com/design/NWP4X9UVnCzxLhDQdyNyG
    }
    ```
 
-2. Se for frontend, salve a captura de tela em `src/assets/projects` e preencha `image`:
+2. Se for `frontend` ou `ai-study`, salve a captura de tela em `src/assets/projects` e preencha `image`:
 
    ```ts
    image: { file: 'nome.webp', width: 1200, height: 750, alt: 'O que a captura mostra' },
@@ -29,7 +29,7 @@ O protótipo está no [Figma](https://www.figma.com/design/NWP4X9UVnCzxLhDQdyNyG
 
    Capturas da página inteira deslizam dentro da moldura.
 
-A área define a seção em que o projeto aparece: `'backend'` reúne os projetos fullstack e backend. A ordem da lista é a ordem no site. Um campo errado ou uma imagem que não existe interrompe o build.
+A área define a seção em que o projeto aparece: `'backend'` reúne os projetos fullstack e backend, e `'ai-study'`, os de IA aplicada aos estudos. As seções `'frontend'` e `'ai-study'` são carrosséis. A ordem da lista é a ordem no site. Um campo errado ou uma imagem que não existe interrompe o build.
 
 ## Rodar localmente
 

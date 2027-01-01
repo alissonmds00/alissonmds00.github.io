@@ -1,11 +1,11 @@
-import type { FrontendProject } from '../../types/project'
+import type { PreviewProject } from '../../types/project'
 import { ProjectLinks } from '../ProjectLinks/ProjectLinks'
 import { ScreenshotFrame } from '../ScreenshotFrame/ScreenshotFrame'
 import { TechnologyList } from '../TechnologyList/TechnologyList'
 import { TextWithNote } from '../TextWithNote/TextWithNote'
-import styles from './FrontendProjectCard.module.css'
+import styles from './PreviewProjectCard.module.css'
 
-export function FrontendProjectCard({ project }: { project: FrontendProject }) {
+export function PreviewProjectCard({ project }: { project: PreviewProject }) {
   const { name, year, context, description, technologies, links, image } = project
 
   return (
